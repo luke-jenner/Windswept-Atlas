@@ -1,0 +1,184 @@
+body.theme-dark {
+  --background-primary:#0b1e34;
+  --background-secondary:#0c2139;
+  --background-primary-alt:#102941;
+  --background-modifier-border:#39506a;
+  --text-normal:#e5ebef;
+  --text-muted:#bacada;
+  --text-accent:#9edaf6;
+  --link-color:#a4def9;
+  --link-external-color:#a4def9;
+  --gold:#f4d292;
+  --rule:1px solid #bc985884;
+  --font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#091b30 radial-gradient(ellipse at top,#1a3853,transparent 75%) fixed;
+  color:var(--text-normal);
+  font-family:var(--font-text);
+  &::before, &::after {
+    content:""; position:fixed; inset:0; pointer-events:none;
+  }
+  &::before {
+    background:url('/img/atlas-sky.svg') center top repeat;
+    opacity:.78;
+    mask-image:linear-gradient(to right,black,transparent max(14%,50% - 350px),transparent min(86%,50% + 350px),black);
+  }
+  &::after {
+    background:repeating-linear-gradient(90deg,#fdedcc0b 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(#fdedcc0a 0 1px,transparent 1px 3px);
+    opacity:.5;
+  }
+  .navbar,.filetree-sidebar,.sidebar {background-color:#0a1c31f5}
+  .navbar {border-bottom:var(--rule)}
+  .navbar h1,.filetree-sidebar h1 {font:normal 22px Georgia,serif;color:var(--gold)}
+  .search-button {min-width:44px;min-height:44px;color:var(--gold)}
+  main.content {
+    width:min(700px,calc(100vw - 40px));
+    font:400 17px/1.68 var(--font-text);
+    overflow-wrap:anywhere;
+    padding-bottom:40px;
+    :is(h1,h2,h3,h4) {font:normal 1.45em/1.25 Georgia,serif;color:var(--gold);scroll-margin-top:84px}
+    h1 {font-size:2.35em}
+    h2 {font-size:1.85em;border-bottom:var(--rule);padding-bottom:.35em}
+    a {color:#a7ddff;text-underline-offset:4px}
+    a:hover {color:#ffe4ae}
+    img {height:auto;max-width:100%}
+    table {display:block;overflow:auto}
+    &:has(.atlas-cover) > header {display:none}
+    .atlas-cover {
+      height:clamp(220px,41vw,338px); position:relative;
+      display:grid;align-items:end;text-align:center;
+      border:1px solid #cfa761;outline:1px solid #f4d2929c;outline-offset:-7px;
+      background:#0b213a;
+      img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 42%;margin:0}
+      >div {position:relative;background:linear-gradient(transparent,#061427e8 62%,#061427);padding:85px 0 26px}
+      span {color:#ffdfa4;font:600 clamp(9px,1.8vw,12px) var(--font-text);letter-spacing:.16em;text-transform:uppercase}
+      #atlas-title {font:normal clamp(31px,8vw,61px)/1.13 Georgia,serif;margin:5px 0;color:#fff1cd;letter-spacing:.01em}
+    }
+    .atlas-index {
+      display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 12px;
+      border-block:var(--rule);background:#0c2239d9;
+      a {display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;color:#f6deb1;text-decoration:none;font-weight:500;font-size:16px}
+      a:hover,a:focus-visible {background:#233d54}
+      svg {width:20px;stroke-width:1.5;color:var(--gold)}
+    }
+    #atlas-heavens {
+      scroll-margin-top:85px;
+      summary {cursor:pointer;color:var(--gold);padding:10px 0}
+      &:not([open]) {display:none}
+      a {display:inline-block;margin:0 18px 12px 0}
+    }
+    .atlas-date {text-align:center;color:var(--gold);font:italic 16px Georgia,serif}
+    li {margin-block:.55em}
+  }
+  @media(max-width:740px){
+    &::before {opacity:.35;mask-image:linear-gradient(black,transparent 540px)}
+    .navbar h1 {font-size:19px;white-space:nowrap}
+    .search-text {display:none}
+    main.content {width:calc(100vw - 36px);margin:84px auto 0;font-size:16.5px;
+      .atlas-index {grid-template-columns:repeat(2,1fr);margin-top:15px;
+        a {font-size:14px;justify-content:start;padding-left:6%;gap:7px;min-height:49px}
+      }
+      .atlas-cover >div {padding-bottom:20px}
+    }
+  }
+}
+body.theme-dark.markdown-preview-view {
+  padding:0;
+  main.content {box-sizing:border-box;padding-inline:0}
+  .atlas-index a {font-family:var(--font-text)}
+  @media(max-width:740px) {
+    .navbar {background:linear-gradient(#081b30ab,#081b30ab),url('/img/atlas-sky.svg') 10% 20%/530px auto,#102a44}
+    .navbar-inner {gap:0}
+    .navbar .search-button {flex-shrink:0}
+  }
+}
+
+// Celestial engraving and link palette
+body.theme-dark {
+  --text-accent:#f2ce87;
+  --text-accent-hover:#fff9eb;
+  --link-color:var(--text-accent);
+  --link-external-color:var(--text-accent);
+  --link-color-hover:var(--text-accent-hover);
+  --link-external-color-hover:var(--text-accent-hover);
+  --graph-main:#d8b575;
+  --graph-muted:#51627a;
+  :is(main.content,.sidebar,.filetree-sidebar,.search-results) a:not(.atlas-index a) {
+    color:var(--text-accent);
+    text-decoration-color:#d2ac6999;
+    &:is(:hover,:focus-visible){color:#fff9eb;text-decoration:underline}
+  }
+  main.content :is(a.internal-link,a.external-link) {text-decoration-line:underline}
+  :is(a,button):focus-visible {outline:2px solid #ffe1a2;outline-offset:2px}
+  &:has(.atlas-cover)::before {
+    background-size: min(96vw,1100px) auto;
+    opacity:1;
+    mask-image:linear-gradient(90deg,black,black calc(50% - 390px),transparent 50%,black calc(50% + 390px),black);
+  }
+  main.content .atlas-cover {
+    outline-color:#f8d391;
+    &::after {content:"";position:absolute;inset:0;pointer-events:none;
+      background:url('/img/atlas-sky.svg') center 28% / 100% auto;
+      mask-image:linear-gradient(90deg,black,transparent 37% 63%,black)}
+  }
+  main.content .atlas-index {
+    margin-top:0;border-top:none;background:linear-gradient(90deg,#0a2037aa,#122d46,#0a2037aa);
+    &::before {content:"";grid-column:1/-1;aspect-ratio:8.75;background:url('/img/meridian.svg') center/contain no-repeat;margin:8px 0 0}
+    svg {color:#ffd581}
+  }
+  &:has(.atlas-cover) .atlas-date::before, &:has(.atlas-cover) .atlas-date::after {content:" ✦ ";font-style:normal}
+  @media(max-width:740px) {
+    &:has(.atlas-cover)::before {mask-image:linear-gradient(black, #000a 440px,transparent 620px)}
+    main.content .atlas-index::before {height:56px;aspect-ratio:auto;background-size:auto 56px}
+    .atlas-index a {background:#0a1e34a8}
+  }
+  .sidebar {background:#0b1e34}
+  #graph-component {
+    color:var(--text-normal);font:15px/1.35 var(--font-text);
+    min-height:0;flex:none;max-width:100%;
+    .graph-title-container {justify-content:space-between;align-items:center;border-bottom:var(--rule)}
+    .graph-title {background:none;font:20px Georgia,serif;color:var(--gold);margin:0;padding:0}
+    button {min-height:44px;min-width:44px;background:none;box-shadow:none;color:var(--gold);cursor:pointer}
+    button:hover {color:white;background:#203b55}
+    button:disabled {opacity:.34;cursor:default}
+    #graph-controls {position:static;padding:12px 0;flex-wrap:wrap}
+    #link-graph {max-width:100%;margin:0}
+    &.graph-fs {width:min(95vw,900px);height:85dvh;min-width:0;padding:12px}
+    &.graph-fs #link-graph {height:calc(100% - 72px)}
+  }
+  #connections {
+    padding:14px 0;background:linear-gradient(#0b1e34ab,#0b1e34ef),url('/img/atlas-sky.svg') center/520px;
+    .origin {text-align:center;color:#fff1cb;font:21px Georgia,serif;overflow-wrap:anywhere}
+    .origin::before {content:"✦  ";color:var(--gold)}
+    .branches {display:grid;grid-template-columns:1fr 1fr;position:relative;padding-top:12px;text-align:center}
+    .branches::before {content:"";position:absolute;top:0;left:50%;bottom:33px;border-left:1px solid #c59e62}
+    a {position:relative;display:flex;flex-direction:column;justify-content:center;min-height:66px;overflow-wrap:anywhere;
+       padding:6px 17px 6px 0;text-decoration:none;text-align:right;font-size:15px}
+    a:nth-child(even) {text-align:left;padding:6px 0 6px 17px}
+    a::after {content:"";position:absolute;top:50%;right:0;width:12px;border-top:1px solid #c59e62}
+    a:nth-child(even)::after {left:0}
+    a::before {content:"";position:absolute;right:9px;top:calc(50% - 3px);width:7px;height:7px;background:#ffdf94;transform:rotate(45deg)}
+    a:nth-child(even)::before {left:9px}
+    a:hover::before {box-shadow:0 0 9px #ffdf94}
+    small {color:#c1d1e2;font-size:12px}
+    .turn:not([hidden]) {display:flex;align-items:center;justify-content:center;gap:10px;color:#c1d1e2}
+    button {font-size:24px}
+  }
+  @media(max-width:1400px) {
+    .sidebar {top:0;right:0;height:auto;width:calc(100% - 36px)}
+    .sidebar-container {padding:0;gap:20px;height:auto}
+  }
+  @media(max-width:800px) {
+    .sidebar-container {flex-direction:column}
+    #graph-component:not(.graph-fs) {width:100%}
+    #link-graph {margin-inline:auto}
+  }
+}
+body.theme-dark #connections {
+  .branches:not(:has(a)) {display:block}
+  .branches:not(:has(a))::before {display:none}
+  a:nth-child(odd) {padding-right:24px}
+  a:nth-child(even) {padding-left:24px}
+  a:last-child:nth-child(odd) {grid-column:1}
+}
+body.theme-dark #graph-component {scroll-margin-top:85px}

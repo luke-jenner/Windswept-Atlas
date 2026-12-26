@@ -1,0 +1,53 @@
+{% if sessionNumber %}
+{% set recording = page.inputPath | readRecording %}
+<section class="session-listener" aria-label="Recording and transcript">
+  <div class="session-player" id="session-player">
+    <div class="session-player-label"><span>Listen to the session</span><span class="session-playing-chapter" id="playing-chapter">{{ title | escape }}</span></div>
+    <audio id="session-audio" controls preload="metadata" aria-label="{{ title | escape }} session recording" src="{{ audio | escape }}"></audio>
+    <div class="session-tools">
+      <label class="session-search"><span class="sr-only">Search this transcript</span><input id="transcript-search" type="search" placeholder="Search this transcript…" autocomplete="off" aria-controls="session-transcript"></label>
+      <label class="session-chapter-select"><span class="sr-only">Jump to chapter</span><select id="chapter-select"><option value="">Jump to chapter</option>{% for chapter in recording.chapters %}<option value="{{ chapter.start }}">{{ chapter.stamp }} · {{ chapter.title | escape }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="session-player-footer"><span id="transcript-status" role="status" aria-live="polite">Select a timestamp to hear that moment.</span><button type="button" id="show-current">Find my place ↓</button></div>
+    <p id="audio-error" role="alert" hidden>The recording could not be loaded. You can still read and search the transcript below.</p>
+  </div>
+  <details class="session-chapters">
+    <summary>Explore the {{ recording.chapters.length }} chapters</summary>
+    <nav aria-label="Session chapters">{% for chapter in recording.chapters %}<a href="#t={{ chapter.start }}" data-seek="{{ chapter.start }}"><time>{{ chapter.stamp }}</time><span>{{ chapter.title | escape }}</span></a>{% endfor %}</nav>
+  </details>
+  <div class="transcript-heading"><h2 id="transcript-title">At the table</h2><span>Full transcript</span></div>
+  <p class="transcript-note">Automatically transcribed, with some names corrected. Voices overlap and words or timings may be approximate. Use the gold timestamps to hear the original moment. Paragraphs do not identify individual speakers.</p>
+  <p class="transcript-empty" id="transcript-empty" hidden>No matching passages. Try another word or clear your search.</p>
+  <div id="session-transcript" aria-labelledby="transcript-title">
+    {% for chapter in recording.chapters %}
+    <section class="transcript-chapter" data-start="{{ chapter.start }}" data-title="{{ chapter.title | escape }}">
+      <h3><span>{{ chapter.stamp }}</span>{{ chapter.title | escape }}</h3>
+      {% for row in chapter.rows %}
+      <div class="transcript-row" id="line-{{ chapter.start }}-{{ loop.index0 }}" data-time="{{ row.time }}"><button type="button" data-seek="{{ row.time }}" aria-label="Play from {{ row.stamp }}"><time>{{ row.stamp }}</time></button><p>{{ row.text | escape }}</p></div>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  <a class="session-back session-bottom" href="/session-archive/">← Back to the Session Archive</a>
+</section>
+<script src="/scripts/session-player.js" defer></script>
+{% endif %}
+{% if archiveIndex %}
+{% for group in collections.archiveCampaigns %}
+<section class="archive-campaign">
+  <p class="session-eyebrow">{{ group.label | escape }}</p>
+  <h2>{{ group.name | escape }}</h2>
+  {% for entry in group.sessions %}
+  <a class="session-card" href="{{ entry.url | escape }}">
+    <span class="session-card-number">{{ entry.sessionNumber }}<span>{{ entry.sessionLabel | escape }}</span></span>
+    <span class="session-card-body">
+      <span class="session-eyebrow">{{ entry.date }} · {{ entry.duration | escape }}</span>
+      <strong>{{ entry.title | escape }}</strong>
+      <span class="session-card-formats">Audio · {{ entry.chapters.length }} chapters · Full transcript</span>
+    </span>
+    <span class="session-card-arrow" aria-hidden="true">↗</span>
+  </a>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endif %}

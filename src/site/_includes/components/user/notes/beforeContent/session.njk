@@ -1,0 +1,16 @@
+{% if sessionNumber %}
+{% set recording = page.inputPath | readRecording %}
+<section class="session-hero">
+  <a class="session-back" href="/session-archive/">← Session Archive</a>
+  <p class="session-eyebrow">{{ campaignLabel | escape }} · Session {{ sessionNumber }}{% if sessionLabel %} · {{ sessionLabel | escape }}{% endif %}</p>
+  <h1>{{ title | escape }}</h1>
+  <p class="session-subtitle">{{ campaignName | escape }}</p>
+  <p class="session-meta"><time datetime="{{ recording.dateISO }}">{{ recording.date }}</time><span aria-hidden="true">✦</span>{{ recording.duration }}<span aria-hidden="true">✦</span>{{ recording.chapters.length }} chapters</p>
+</section>
+{% endif %}
+{% if archiveIndex %}
+<section class="archive-intro">
+  <h1>{{ title | escape }}</h1>
+  <div class="archive-ornament" aria-hidden="true">✧ ─────── ✦ ─────── ✧</div>
+</section>
+{% endif %}

@@ -1,0 +1,14 @@
+<section class="atlas-cover" aria-labelledby="atlas-title">
+  <div><span>✧ &nbsp; A guide to the realms of Eos &nbsp; ✧</span>
+  <h1 id="atlas-title">Windswept Atlas</h1></div>
+</section>
+<nav class="atlas-index" aria-label="Explore Eos">
+  {% for item in [['map','Locations','/eos/c2-location-index/'],['users','People','/np-cs/c2-npc-index/'],['book-open','History','#a-history-of-eos'],['moon','Gods & Planes','#atlas-heavens'],['calendar','Calendar','/aaa-calendar/'],['compass','Campaigns','#atlas-campaigns']] %}
+    <a href="{{item[2]}}"><i icon-name="{{item[0]}}"></i>{{item[1]}}</a>
+  {% endfor %}
+</nav>
+<details id="atlas-heavens"><summary>Gods &amp; Planes</summary>
+  <a href="/world-lore/gods/gods/">Gods</a>
+  <a href="/world-lore/cosmological-wheel/">Cosmological Wheel</a>
+  <a href="/world-lore/constellations/">Constellations</a>
+</details>

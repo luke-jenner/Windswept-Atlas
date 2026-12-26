@@ -1,7 +1,7 @@
 <script>
-lucide.createIcons({
-            attrs: {
-                class: ["svg-icon"]
-            }
-        });
+(() => {
+    const drawIcons = () => window.lucide?.createIcons({attrs:{class:["svg-icon"]}});
+    if (window.lucide) drawIcons();
+    else window.addEventListener('load',drawIcons,{once:true});
+})();
 </script>

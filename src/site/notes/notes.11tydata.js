@@ -15,7 +15,7 @@ module.exports = {
       if (data.tags.indexOf("gardenEntry") != -1) {
         return "/";
       }
-      return data.permalink || undefined;
+      return data.permalink || data["dg-permalink"] || undefined;
     },
     settings: (data) => {
       const noteSettings = {};

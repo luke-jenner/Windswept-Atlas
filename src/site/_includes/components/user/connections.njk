@@ -1,0 +1,35 @@
+<script>
+function showConnections({nodes, homeAlias}) {
+  const panel = document.getElementById('connections');
+  const current = nodes[decodeURI(location.pathname)] || nodes[homeAlias];
+  const linked = new Set(current.outBound);
+  const pages = [...new Set(current.neighbors)].map(url => nodes[url])
+    .filter(n => n && !n.hide && !n.home && n !== current)
+    .sort((a,b) => Number(linked.has(b.url))-Number(linked.has(a.url)) || a.title.localeCompare(b.title));
+  panel.innerHTML = '<div class="origin"></div><div class="branches"></div><div class="turn"><button aria-label="Previous connections">‹</button><span aria-live="polite"></span><button aria-label="Next connections">›</button></div>';
+  panel.querySelector('.origin').textContent = current.home ? 'Windswept Atlas' : htmlDecode(current.title);
+  const tree = panel.querySelector('.branches');
+  const [prev,next] = panel.querySelectorAll('button');
+  let start = 0;
+  function draw(){
+    tree.replaceChildren();
+    if (!pages.length) tree.textContent = 'No direct connections yet.';
+    for (const page of pages.slice(start,start+6)) {
+      const leaf = document.createElement('a');
+      leaf.href = page.url;
+      const relation = document.createElement('small');
+      relation.textContent = linked.has(page.url) ?
+        (current.backLinks.includes(page.url) ? 'Both ways' : 'Links to') : 'Linked from';
+      leaf.append(relation,htmlDecode(page.title));
+      tree.append(leaf);
+    }
+    prev.disabled = start === 0;
+    next.disabled = start+6 >= pages.length;
+    panel.querySelector('.turn').hidden = pages.length <= 6;
+    panel.querySelector('.turn span').textContent = (start+1)+'–'+Math.min(start+6,pages.length)+' of '+pages.length;
+  }
+  prev.onclick = () => { start -= 6; draw(); };
+  next.onclick = () => { start += 6; draw(); };
+  draw();
+}
+</script>

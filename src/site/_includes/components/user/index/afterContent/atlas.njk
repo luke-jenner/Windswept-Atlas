@@ -1,0 +1,30 @@
+<script>
+(() => {
+ const cover = document.querySelector('.atlas-cover');
+ const first = cover.parentElement.querySelector(':scope > p');
+ const art = first?.querySelector('img');
+ if (art) {
+   cover.prepend(art);
+   first.querySelector('br')?.remove();
+   first.classList.add('atlas-date');
+ }
+ const links = cover.parentElement.querySelector(':scope > ul');
+ if (links) {
+   const heading = document.createElement('h2');
+   heading.id = 'atlas-campaigns';
+   heading.textContent = 'Campaign resources';
+   links.before(heading);
+   const archive = document.createElement('li');
+   const archiveLink = document.createElement('a');
+   archiveLink.href = '/session-archive/';
+   archiveLink.textContent = 'Session Archive';
+   archive.append(archiveLink, ' — recordings, chapters, and transcripts from the table.');
+   links.prepend(archive);
+ }
+ const heavens = document.querySelector('#atlas-heavens');
+ function expand() { if (location.hash === '#atlas-heavens') heavens.open = true; }
+ expand();
+ window.addEventListener('hashchange', expand);
+ document.querySelector('a[href="#atlas-heavens"]').addEventListener('click', () => heavens.open = true);
+})();
+</script>
