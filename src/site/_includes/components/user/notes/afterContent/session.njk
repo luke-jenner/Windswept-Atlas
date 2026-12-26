@@ -8,7 +8,7 @@
       <label class="session-search"><span class="sr-only">Search this transcript</span><input id="transcript-search" type="search" placeholder="Search this transcript…" autocomplete="off" aria-controls="session-transcript"></label>
       <label class="session-chapter-select"><span class="sr-only">Jump to chapter</span><select id="chapter-select"><option value="">Jump to chapter</option>{% for chapter in recording.chapters %}<option value="{{ chapter.start }}">{{ chapter.stamp }} · {{ chapter.title | escape }}</option>{% endfor %}</select></label>
     </div>
-    <div class="session-player-footer"><span id="transcript-status" role="status" aria-live="polite">Select a timestamp to hear that moment.</span><button type="button" id="show-current">Find my place ↓</button></div>
+    <div class="session-player-footer"><button type="button" id="reading-mode" aria-controls="session-transcript" hidden>Show all timestamps</button><span id="transcript-status" role="status" aria-live="polite"></span><button type="button" id="show-current">Find my place ↓</button></div>
     <p id="audio-error" role="alert" hidden>The recording could not be loaded. You can still read and search the transcript below.</p>
   </div>
   <details class="session-chapters">
@@ -16,7 +16,7 @@
     <nav aria-label="Session chapters">{% for chapter in recording.chapters %}<a href="#t={{ chapter.start }}" data-seek="{{ chapter.start }}"><time>{{ chapter.stamp }}</time><span>{{ chapter.title | escape }}</span></a>{% endfor %}</nav>
   </details>
   <div class="transcript-heading"><h2 id="transcript-title">At the table</h2><span>Full transcript</span></div>
-  <p class="transcript-note">Automatically transcribed, with some names corrected. Voices overlap and words or timings may be approximate. Use the gold timestamps to hear the original moment. Paragraphs do not identify individual speakers.</p>
+  <p class="transcript-note">Automatically transcribed, with some names corrected. Voices overlap and words or timings may be approximate. Select any phrase or gold timestamp to hear that moment. Paragraphs do not identify individual speakers.</p>
   <p class="transcript-empty" id="transcript-empty" hidden>No matching passages. Try another word or clear your search.</p>
   <div id="session-transcript" aria-labelledby="transcript-title">
     {% for chapter in recording.chapters %}
@@ -30,7 +30,7 @@
   </div>
   <a class="session-back session-bottom" href="/session-archive/">← Back to the Session Archive</a>
 </section>
-<script src="/scripts/session-player.js" defer></script>
+<script src="/scripts/session-player.js?v=2" defer></script>
 {% endif %}
 {% if archiveIndex %}
 {% for group in collections.archiveCampaigns %}
