@@ -43,6 +43,8 @@
     <span class="session-card-body">
       <span class="session-eyebrow">{{ entry.date }} · {{ entry.duration | escape }}</span>
       <strong>{{ entry.title | escape }}</strong>
+      {% set roster = entry.players %}
+      {% include "components/user/notes/players.njk" %}
       <span class="session-card-formats">Audio · {{ entry.chapters.length }} chapters · Full transcript</span>
     </span>
     <span class="session-card-arrow" aria-hidden="true">↗</span>

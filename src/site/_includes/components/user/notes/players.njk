@@ -1,0 +1,3 @@
+{% if roster and roster.length %}
+<span class="session-roster"><span class="session-roster-label">Players present</span> {{ roster | join(", ") | escape }}</span>
+{% endif %}

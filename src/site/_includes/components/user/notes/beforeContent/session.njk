@@ -5,6 +5,8 @@
   <p class="session-eyebrow">{{ campaignLabel | escape }} · Session {{ sessionNumber }}{% if sessionLabel %} · {{ sessionLabel | escape }}{% endif %}</p>
   <h1>{{ title | escape }}</h1>
   <p class="session-subtitle">{{ campaignName | escape }}</p>
+  {% set roster = recording.players %}
+  {% include "components/user/notes/players.njk" %}
   <p class="session-meta"><time datetime="{{ recording.dateISO }}">{{ recording.date }}</time><span aria-hidden="true">✦</span>{{ recording.duration }}<span aria-hidden="true">✦</span>{{ recording.chapters.length }} chapters</p>
 </section>
 {% endif %}
